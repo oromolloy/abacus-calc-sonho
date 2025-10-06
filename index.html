@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejador de Objetivos Financeiros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="wrapper dreamCall">
+        <h1 class="dreamCall__title">Qual é o tamanho do seu <strong>sonho</strong> e quando você pode alcançá-lo?</h1>
+        <p class="dreamCall__description">Seja uma viagem, um carro novo ou a entrada de um imóvel, todo grande objetivo começa com um bom planejamento. Descubra em instantes o caminho para tornar seu sonho realidade.</p>
+        <p class="dreamCall__note">* Simulação gratuita para quem transforma sonhos em metas.</p>
+    </div>
+
+    <div class="wrapper dreamCalc" id="calculatorSection">
+        <h2 class="dreamCalc__title">Planejador de Objetivos Financeiros</h2>
+        <form class="dreamCalc__form" novalidate>
+            <div class="dreamCalc__grid">
+                <div class="dreamCalc__field dreamCalc__field--full">
+                    <label for="objetivo" class="dreamCalc__label">Qual é o seu objetivo? *</label>
+                    <input type="text" id="objetivo" name="objetivo" required class="dreamCalc__input" placeholder="Ex: Viagem para o Japão">
+                </div>
+                <div class="dreamCalc__field">
+                    <label for="valorObjetivo" class="dreamCalc__label">Quanto custa seu objetivo? *</label>
+                    <input type="text" id="valorObjetivo" name="valorObjetivo" required class="dreamCalc__input" placeholder="R$ 20.000,00" maxlength="18">
+                </div>
+                <div class="dreamCalc__field">
+                    <label for="valorInicial" class="dreamCalc__label">Quanto você já tem guardado? (Opcional)</label>
+                    <input type="text" id="valorInicial" name="valorInicial" class="dreamCalc__input" placeholder="R$ 1.000,00" maxlength="18">
+                </div>
+                <div class="dreamCalc__field dreamCalc__field--full">
+                    <label for="aporteMensal" class="dreamCalc__label">Quanto pode guardar por mês? *</label>
+                    <input type="text" id="aporteMensal" name="aporteMensal" required class="dreamCalc__input" placeholder="R$ 500,00" maxlength="18">
+                </div>
+            </div>
+
+            <div id="personalData" class="dreamCalc__personal-data dreamCalc__personal-data--hidden">
+                <hr class="dreamCalc__divider">
+                <h3 class="dreamCalc__subtitle">Estamos quase lá! Preencha seus dados para continuar.</h3>
+                <div class="dreamCalc__grid dreamCalc__grid--secondary">
+                    <div class="dreamCalc__field">
+                        <label for="nome" class="dreamCalc__label">Nome *</label>
+                        <input type="text" id="nome" name="nome" required class="dreamCalc__input">
+                    </div>
+                    <div class="dreamCalc__field">
+                        <label for="email" class="dreamCalc__label">E-mail *</label>
+                        <input type="email" id="email" name="email" required class="dreamCalc__input">
+                    </div>
+                    <div class="dreamCalc__field">
+                        <label for="telefone" class="dreamCalc__label">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" required class="dreamCalc__input">
+                    </div>
+                </div>
+            </div>
+
+            <div class="dreamCalc__actions">
+                <button type="submit" id="mainActionBtn" class="dreamCalc__btn dreamCalc__btn--primary">
+                    <span class="dreamCalc__btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                    <span class="dreamCalc__btn-text">Calcular Meta</span>
+                </button>
+                <button type="reset" class="dreamCalc__btn dreamCalc__btn--secondary">
+                    <span class="dreamCalc__btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                        </svg>
+                    </span>
+                    <span class="dreamCalc__btn-text">Limpar</span>
+                </button>
+            </div>
+            <b class="requiredfields">* Campos obrigatórios</b>
+            <p class="dreamCalc__lock-message dreamCalc__lock-message--hidden" id="lockMessage">
+                Sua simulação foi gerada! Para recalcular, edite os valores diretamente nos resultados abaixo.
+            </p>
+        </form>
+    </div>
+
+    <div class="wrapper">
+        <div class="dreamResults dreamResults--hidden" id="resultsSection">
+            <h2 class="dreamResults__title">Resultado do seu Planejamento</h2>
+            <p class="dreamResults__summary" id="resultsSummary">Você atingirá seu objetivo em <strong>0 anos e 0 meses</strong>.</p>
+
+            <div class="dreamResults__grid">
+                <div class="dreamResults__card">
+                    <span class="dreamResults__label">Valor do Objetivo</span>
+                    <div class="dreamResults__value-wrapper">
+                        <span class="dreamResults__value" data-result="valorObjetivo">R$ 0,00</span>
+                        <input type="text" class="dreamResults__input" style="display: none;">
+                    </div>
+                    <a class="dreamResults__edit" data-target-input-id="valorObjetivo" data-mask="currency">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            <path d="m15 5 4 4"></path>
+                        </svg>
+                        <span class="dreamResults__edit-text">Clique para editar</span>
+                    </a>
+                </div>
+                <div class="dreamResults__card">
+                    <span class="dreamResults__label">Valor Inicial</span>
+                    <div class="dreamResults__value-wrapper">
+                        <span class="dreamResults__value" data-result="valorInicial">R$ 0,00</span>
+                        <input type="text" class="dreamResults__input" style="display: none;">
+                    </div>
+                    <a class="dreamResults__edit" data-target-input-id="valorInicial" data-mask="currency">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            <path d="m15 5 4 4"></path>
+                        </svg>
+                        <span class="dreamResults__edit-text">Clique para editar</span>
+                    </a>
+                </div>
+                <div class="dreamResults__card">
+                    <span class="dreamResults__label">Aporte Mensal</span>
+                    <div class="dreamResults__value-wrapper">
+                        <span class="dreamResults__value" data-result="aporteMensal">R$ 0,00</span>
+                        <input type="text" class="dreamResults__input" style="display: none;">
+                    </div>
+                    <a class="dreamResults__edit" data-target-input-id="aporteMensal" data-mask="currency">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            <path d="m15 5 4 4"></path>
+                        </svg>
+                        <span class="dreamResults__edit-text">Clique para editar</span>
+                    </a>
+                </div>
+            </div>
+            <p class="dreamResults__note">Esta simulação considera uma taxa de juros de 0,49% ao mês sobre os valores guardados.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
